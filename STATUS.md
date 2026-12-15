@@ -6,7 +6,7 @@ Last updated: 2026-12-15. Deeper history: `docs/port/status.md`.
 The Emby port of the Jellyfin SmartLists plugin: rules-based smart playlists and collections for Emby Server 4.10.1.0. GitHub repo `feerlessleadr/emby.smartlists` (renamed from this folder's name). AGPL-3.0.
 
 ## Current state
-- Latest release `v0.1.13` (2026-10-20): an Audio playlist that checks parent tags now sees a tag stored on the album item (the API version stays 1). Notes: `docs/releases/v0.1.13.md`. Not recorded here: whether 0.1.13 was live-tested or is installed on production.
+- Latest release `v0.1.14` (see In progress). Before it, `v0.1.13` (2026-10-20): an Audio playlist that checks parent tags now sees a tag stored on the album item (the API version stays 1). Notes: `docs/releases/v0.1.13.md`. Not recorded here: whether 0.1.13 was live-tested or is installed on production.
 - Before that, `v0.1.12` (2026-10-14, tag on `8e5d6eb`): phone alerts for the Embidextrous app. The published DLL passed the 18-check phone-alert live test on the test server. Tags `v0.1.0` to `v0.1.13` all exist. Release notes are in `docs/releases/`.
 - `main` equals `origin/main` at `ce9e702` ("Record the release"). Working tree clean.
 - About 1,858 unit tests pass (xunit, net10.0). The plugin builds with zero warnings (warnings are errors).
@@ -14,7 +14,7 @@ The Emby port of the Jellyfin SmartLists plugin: rules-based smart playlists and
 - Verified on the owner's production server up to the 0.1.3 era. Later versions reached production through the GitHub Repo Plugin Install plugin, but no entry records a production check of each one.
 
 ## In progress
-Uncommitted, unreleased (2026-12-15): fix for a home row showing a smart playlist (Next Up style) staying stale after an episode is watched. New `Notifications/HomeRowRefreshNotifier.cs` sends Emby's `LibraryChanged` message to the owner after a playlist rebuild; play-state auto refresh delay cut from 3 s to 1 s. Verified in the Emby for Android app on a phone emulator (row updates about 5 s after the played flag). 1,867 tests pass. Next: owner reviews, then commit; release only when told ("publish it"). Not yet checked: real playback then Back, Android TV app, collections, production. Details: `DECISIONS.md` (2026-12-15), `docs/port/status.md`.
+Nothing. v0.1.14 (2026-12-15, tag on bd52f9d) is published: smart playlists shown as home rows reload right after a rebuild, and the ImageSharp TIFF advisory GHSA-v76p-62qx-wwq2 is suppressed with a reason. Notes: `docs/releases/v0.1.14.md`. Not checked: real playback then Back, Android TV, collections, and whether production has installed it.
 
 ## Next steps
 Nothing required. Optional, from `docs/port/status.md`:

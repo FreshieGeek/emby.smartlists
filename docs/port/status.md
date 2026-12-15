@@ -247,3 +247,5 @@ Goal: make the playlist/collection services actually work on a live Emby. Order 
 - Emby facts learned: home rows are server sections (`GET /emby/Users/{id}/HomeSections`, `POST` to create or edit); the client reads each section's `Monitor` list; after an app restart the app can briefly show cached rows.
 
 - 2026-12-15 (later): the NU1903 build failure is resolved. GHSA-v76p-62qx-wwq2 is suppressed with a reason in both csproj files (TIFF decoder only, never registered). ImageSharp 3.2.1 was tried and needs a paid license. Build and 1,867 tests pass with the audit on; -p:NuGetAudit=false is no longer needed.
+
+- 2026-12-15: v0.1.14 published (tag on bd52f9d). CodeQL green, Release workflow succeeded, one asset: Emby.Plugin.SmartLists.dll (4,648,448 bytes).
