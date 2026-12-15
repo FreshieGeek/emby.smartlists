@@ -1,6 +1,6 @@
-# STATUS: SmartLists for Emby (jellyfin-smartlists-plugin-emby)
+﻿# STATUS: SmartLists for Emby (jellyfin-smartlists-plugin-emby)
 
-Last updated: 2026-11-03. Deeper history: `docs/port/status.md`.
+Last updated: 2026-12-15. Deeper history: `docs/port/status.md`.
 
 ## What this is
 The Emby port of the Jellyfin SmartLists plugin: rules-based smart playlists and collections for Emby Server 4.10.1.0. GitHub repo `feerlessleadr/emby.smartlists` (renamed from this folder's name). AGPL-3.0.
@@ -14,7 +14,7 @@ The Emby port of the Jellyfin SmartLists plugin: rules-based smart playlists and
 - Verified on the owner's production server up to the 0.1.3 era. Later versions reached production through the GitHub Repo Plugin Install plugin, but no entry records a production check of each one.
 
 ## In progress
-Nothing.
+Uncommitted, unreleased (2026-12-15): fix for a home row showing a smart playlist (Next Up style) staying stale after an episode is watched. New `Notifications/HomeRowRefreshNotifier.cs` sends Emby's `LibraryChanged` message to the owner after a playlist rebuild; play-state auto refresh delay cut from 3 s to 1 s. Verified in the Emby for Android app on a phone emulator (row updates about 5 s after the played flag). 1,867 tests pass. Next: owner reviews, then commit; release only when told ("publish it"). Not yet checked: real playback then Back, Android TV app, collections, production. Details: `DECISIONS.md` (2026-12-15), `docs/port/status.md`.
 
 ## Next steps
 Nothing required. Optional, from `docs/port/status.md`:

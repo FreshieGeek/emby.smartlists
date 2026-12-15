@@ -48,6 +48,7 @@ namespace Emby.Plugin.SmartLists.Host
         {
             _host.StartAutoRefresh();
             _notifications = NotificationService.Start(_host, _sessionManager);
+            HomeRowRefreshNotifier.Initialize(_sessionManager, _host.CreateLogger<HomeRowRefreshNotifier>());
             _log.Info("SmartLists started (auto-refresh listening, phone alerts ready).");
         }
 

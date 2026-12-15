@@ -94,6 +94,7 @@ namespace Emby.Plugin.SmartLists.Services.Shared
         private readonly ConcurrentDictionary<string, byte> _pendingFullAutoRefreshes = new();
         private readonly Timer _batchProcessTimer;
         private readonly TimeSpan _batchDelay = TimeSpan.FromSeconds(3); // Short delay for batching library events
+        private readonly TimeSpan _playStateBatchDelay = TimeSpan.FromSeconds(1); // Shorter for play-state changes: the user is waiting on the home row
 
         // Schedule checking for custom playlist schedules
         private Timer? _scheduleTimer;
@@ -461,7 +462,10 @@ namespace Emby.Plugin.SmartLists.Services.Shared
 
                     foreach (var playlistId in affectedPlaylistIds)
                     {
-                        _pendingLibraryRefreshes[playlistId] = DateTime.UtcNow.Add(_batchDelay);
+                        // A play-state change (something just finished playing) is time sensitive: the user is back on the home
+                        // screen within seconds. Burst saves from marking a whole season still collapse, because every event
+                        // pushes the deadline out again.
+                        _pendingLibraryRefreshes[playlistId] = DateTime.UtcNow.Add(triggeringUserId.HasValue ? _playStateBatchDelay : _batchDelay);
                         if (triggeringUserId.HasValue)
                         {
                             if (!_pendingFullAutoRefreshes.ContainsKey(playlistId))

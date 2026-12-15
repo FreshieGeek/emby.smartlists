@@ -14,6 +14,7 @@ using Emby.Plugin.SmartLists.Core;
 using Emby.Plugin.SmartLists.Core.Constants;
 using Emby.Plugin.SmartLists.Core.Enums;
 using Emby.Plugin.SmartLists.Core.Models;
+using Emby.Plugin.SmartLists.Notifications;
 using Emby.Plugin.SmartLists.Services.Abstractions;
 using Emby.Plugin.SmartLists.Services.ExternalList;
 using Emby.Plugin.SmartLists.Services.Shared;
@@ -873,6 +874,9 @@ namespace Emby.Plugin.SmartLists.Services.Playlists
             {
                 await _playlistManager.AddToPlaylist(playlist, itemIds, false, user, cancellationToken).ConfigureAwait(false);
             }
+
+            // Emby clients reload a home row only when told its items changed; tell the owner's clients now that the rebuild is done.
+            HomeRowRefreshNotifier.NotifyPlaylistChanged(user.InternalId, playlist.InternalId, existing.Select(item => item.InternalId).ToArray(), itemIds);
         }
 
         private async Task UpdatePlaylistPublicStatusAsync(Playlist playlist, bool isPublic, long[] itemIds, IReadOnlyList<BaseItem> resolvedChildren, SmartPlaylistDto dto, User user, CancellationToken cancellationToken)

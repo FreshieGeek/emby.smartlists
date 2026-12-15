@@ -107,6 +107,10 @@
         GHSA-j9gm-c75j-xc9q, GHSA-jjfr-hcj7-qf5w  TIFF CCITT encoders: the plugin never decodes or encodes TIFF (covers are saved as JPEG/PNG).
         GHSA-j3p4-wp97-rph4  HistogramEqualization on a TIFF: the processor is not used and TIFF is not decoded.
         GHSA-gwg2-r3hj-4w44  ICC CLUT parsing: in 3.x only reachable through IccProfile.Entries, which the plugin never reads.
+        GHSA-v76p-62qx-wwq2  Tiled fax TIFF out-of-bounds write (found 2026-12-15, fixed in 3.2.0 and 4.1.1, both of which need a
+                             paid license: 3.2.1 was tried and its build step refuses to run without one). Only the TIFF
+                             decoder is affected and CollageBuilder never registers it (SafeDecoderOptions), so a TIFF is
+                             rejected as an unknown format before any TIFF code runs.
       Revisit when a fix lands in 3.x or the license situation changes.
     -->
     <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-wmxv-xphr-5c9g" />
@@ -114,6 +118,7 @@
     <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-jjfr-hcj7-qf5w" />
     <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-j3p4-wp97-rph4" />
     <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-gwg2-r3hj-4w44" />
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-v76p-62qx-wwq2" />
     <EmbeddedResource Include="$(PkgSixLabors_ImageSharp)\lib\net6.0\SixLabors.ImageSharp.dll" LogicalName="SixLabors.ImageSharp.dll" Visible="false" />
   </ItemGroup>
 
